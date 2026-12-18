@@ -40,12 +40,16 @@ Run every command from inside this `code` folder.
 | `python main.py --layout-file example_maze.txt` | a maze from a text file |
 | `python run_phase2.py` | ALL Phase II experiments (about two minutes) |
 | `python run_phase2.py --quick` | faster: 10 seeds, no landscape analysis, no tuning study, no scaling experiment, no animations; writes to `results/phase2_quick` |
+| `python run_bonus.py` | **Bonus (+3%)**: Minimax & Alpha-Beta Pruning experiments, game simulations, figures and GIFs (writes to `results/bonus/`, leaves `results/phase2/` untouched) |
+| `python main.py -a bonus --depth 3 --play` | **Bonus**: compare Minimax, Alpha-Beta and Alpha-Beta (ordered) on `large` and simulate a full adversarial game |
 | `python run_phase1.py` | the Phase I experiments (unchanged) |
-| `python -m unittest discover -s tests -v` | 74 unit tests (33 from Phase I + 41 new) |
+| `python -m unittest discover -s tests -v` | 91 unit tests (33 from Phase I + 41 from Phase II + 17 Bonus) |
 
 Algorithm names for `-a`: `bfs dfs ucs ids` (uninformed), `greedy astar` (informed, choose
 the heuristic with `--heuristic h1 h2`), `hc sa ga` (local search, choose the seed with
-`--seed`, 0 or larger).
+`--seed`, 0 or larger), and `minimax alphabeta alphabeta-ordered` or `bonus` (adversarial
+search, choose the depth with `--depth` and optionally simulate a full game with `--play`
+and `--ghost-policy greedy|adversarial`).
 
 `run_phase2.py` writes everything to `results/phase2/`. The submitted folder was produced
 by this script, run with Python pinned to one processor core (see "Reproducibility and
@@ -80,10 +84,13 @@ seeds").
 | `pacman_search/local_search.py` | **Hill Climbing, Simulated Annealing, Genetic Algorithm** on pellet orders; random sampling as the baseline | II |
 | `pacman_search/scaling.py` | the extra experiment on larger mazes | II |
 | `pacman_search/visualize_phase2.py` | convergence plots, tuning heat maps, summary chart | II |
-| `main.py` | command-line interface for all nine algorithms | II (extended) |
+| `pacman_search/adversarial.py` | **Bonus**: moving-ghost zero-sum game, **Minimax**, **Alpha-Beta Pruning** (with optional move ordering), game simulator | Bonus |
+| `pacman_search/visualize_bonus.py` | **Bonus**: pruning charts, annotated game trees, game trajectories & animated GIFs | Bonus |
+| `main.py` | command-line interface for all nine algorithms + bonus Minimax/Alpha-Beta | II + Bonus |
 | `run_phase1.py` | Phase I experiments | I (unchanged) |
 | `run_phase2.py` | Phase II experiments | II |
-| `tests/test_phase1.py`, `tests/test_phase2.py` | unit tests | I (unchanged) / II |
+| `run_bonus.py` | **Bonus**: Minimax & Alpha-Beta experiments, tables, figures & GIFs (`results/bonus/`) | Bonus |
+| `tests/test_phase1.py`, `tests/test_phase2.py`, `tests/test_bonus.py` | unit tests (33 + 41 + 17 = 91 tests) | I / II / Bonus |
 | `example_maze.txt` | a small maze file for `--layout-file` | I (unchanged) |
 
 ## Heuristics
@@ -125,6 +132,25 @@ seeds, so they were not tuned on the runs that are reported as results.
 best of 920 random orders, the same number of evaluations as one simulated-annealing run).
 On the official layouts it is as reliable as the local-search methods; the extra
 experiment in `scaling.py` shows from which maze size on they are better.
+
+## Bonus: Adversarial Search (Minimax & Alpha-Beta Pruning)
+
+To apply Minimax to the same Pac-Man layouts without altering the Phase I/II model,
+`pacman_search/adversarial.py` turns the static ghosts into adversarial **MIN** agents
+against Pac-Man (**MAX**):
+
+* **State & turns**: `(pacman_pos, ghost_positions, food_mask, score)` with cyclic turns
+  (Pac-Man -> Ghost 1 -> ... -> Ghost m). One depth unit equals one full round (`1 + m` plies).
+* **Scoring**: `+20` per pellet, `-1` normal step, `-5` danger step (adjacent to a ghost),
+  `+500` win (`food == 0`), `-500` loss (capture).
+* **Evaluation function**: `eval(s) = score(s) - 2.5 * h2_maze(s) - 10.0 / nearest_ghost(s)`,
+  reusing Phase II's nearest-pellet + MST maze-distance heuristic (`h2`).
+* **Algorithms**: Plain **Minimax**, **Alpha-Beta Pruning** (guaranteed identical value and
+  action to Minimax), and **Alpha-Beta with heuristic move ordering** (identical value,
+  pruning up to **88–91%** of game-tree nodes on `small`, `medium`, and `large`).
+* **Outputs**: `python run_bonus.py` writes `minimax_comparison.csv`, `game_simulations.csv`,
+  `summary.md`, `games.txt`, `results.json`, `figures/` (pruning charts, annotated game trees,
+  game trajectories), and `animations/` (live Pac-Man vs Ghost GIFs) to `results/bonus/`.
 
 ## What is measured
 
