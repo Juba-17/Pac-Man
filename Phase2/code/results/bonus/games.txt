@@ -1,0 +1,56 @@
+Adversarial Pac-Man game logs (U = up, R = right, D = down, L = left)
+
+[tiny] Alpha-Beta (ordered, d=2) vs greedy: WIN, score 530, 10 moves, 2/2 pellets
+  Pac-Man moves: DDDRRRRUUU
+
+[tiny] Alpha-Beta (ordered, d=3) vs greedy: WIN, score 530, 10 moves, 2/2 pellets
+  Pac-Man moves: DDDRRRRUUU
+
+[tiny] Alpha-Beta (ordered, d=2) vs adversarial (d=2): WIN, score 530, 10 moves, 2/2 pellets
+  Pac-Man moves: DDDRRRRUUU
+
+[tiny] Alpha-Beta (ordered, d=3) vs adversarial (d=2): WIN, score 530, 10 moves, 2/2 pellets
+  Pac-Man moves: DDDRRRRUUU
+
+[small] Alpha-Beta (ordered, d=2) vs greedy: LOSS, score -505, 1 moves, 0/5 pellets
+  Pac-Man moves: R
+
+[small] Alpha-Beta (ordered, d=3) vs greedy: LOSS, score -505, 1 moves, 0/5 pellets
+  Pac-Man moves: R
+
+[small] Alpha-Beta (ordered, d=2) vs adversarial (d=2): LOSS, score -505, 1 moves, 0/5 pellets
+  Pac-Man moves: R
+
+[small] Alpha-Beta (ordered, d=3) vs adversarial (d=2): LOSS, score -505, 1 moves, 0/5 pellets
+  Pac-Man moves: R
+
+[medium] Alpha-Beta (ordered, d=2) vs greedy: WIN, score 584, 36 moves, 6/6 pellets
+  Pac-Man moves: DDDDDDDDRRRRUULUURRUUURURRRRDDDDDDDD
+
+[medium] Alpha-Beta (ordered, d=3) vs greedy: WIN, score 584, 36 moves, 6/6 pellets
+  Pac-Man moves: DDDDDDDDRRRRUULUURRUUURURRRRDDDDDDDD
+
+[medium] Alpha-Beta (ordered, d=2) vs adversarial (d=2): LOSS, score -469, 25 moves, 3/6 pellets
+  Pac-Man moves: DDDDDDDDRRRRUULUURRUUURUR
+
+[medium] Alpha-Beta (ordered, d=3) vs adversarial (d=2): TIMEOUT, score -20, 100 moves, 4/6 pellets
+  Pac-Man moves: DDDDDDDDRRRRUULUURRUUURDRRDDDDRRDDLLLLUURRRRDDLLLLUURRRRDDLLLLUURRRRDDLLLLUURRRRDDLLLLUURRRRDDLLLLUU
+
+[large] Alpha-Beta (ordered, d=2) vs greedy: WIN, score 634, 26 moves, 8/8 pellets
+  Pac-Man moves: RRDDRLLDDLDDRRRRRRUULUURUU
+
+[large] Alpha-Beta (ordered, d=3) vs greedy: WIN, score 634, 26 moves, 8/8 pellets
+  Pac-Man moves: RRDDRLLDDLDDRRRRRRUULUURUU
+
+[large] Alpha-Beta (ordered, d=4) vs greedy: WIN, score 631, 29 moves, 8/8 pellets
+  Pac-Man moves: RRDDLDDLDDRRRRRRUULUURUULLDDL
+
+[large] Alpha-Beta (ordered, d=2) vs adversarial (d=2): TIMEOUT, score -80, 100 moves, 1/8 pellets
+  Pac-Man moves: RRRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL
+
+[large] Alpha-Beta (ordered, d=3) vs adversarial (d=2): WIN, score 634, 26 moves, 8/8 pellets
+  Pac-Man moves: RRRRRRDDLLLLLDDLDDRRRRRRUU
+
+[large] Alpha-Beta (ordered, d=4) vs adversarial (d=2): WIN, score 634, 26 moves, 8/8 pellets
+  Pac-Man moves: RRRRRRDDLLLLLDDLDDRRRRRRUU
+

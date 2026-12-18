@@ -1,0 +1,19 @@
+layout,pacman_depth,ghost_policy,outcome,final_score,pacman_steps,pellets_eaten,total_nodes,total_pruned,mean_decision_ms
+tiny,2,greedy,WIN,530,10,2/2,164,38,0.122
+tiny,3,greedy,WIN,530,10,2/2,355,89,0.257
+tiny,2,adversarial (d=2),WIN,530,10,2/2,164,38,0.118
+tiny,3,adversarial (d=2),WIN,530,10,2/2,355,89,0.264
+small,2,greedy,LOSS,-505,1,0/5,156,21,1.414
+small,3,greedy,LOSS,-505,1,0/5,1771,248,15.677
+small,2,adversarial (d=2),LOSS,-505,1,0/5,156,21,1.433
+small,3,adversarial (d=2),LOSS,-505,1,0/5,1771,248,15.938
+medium,2,greedy,WIN,584,36,6/6,3217,813,0.832
+medium,3,greedy,WIN,584,36,6/6,19813,3730,5.175
+medium,2,adversarial (d=2),LOSS,-469,25,3/6,2181,574,0.89
+medium,3,adversarial (d=2),TIMEOUT,-20,100,4/6,34990,6116,3.109
+large,2,greedy,WIN,634,26,8/8,512,155,0.19
+large,3,greedy,WIN,634,26,8/8,1330,490,0.501
+large,4,greedy,WIN,631,29,8/8,4798,2017,1.723
+large,2,adversarial (d=2),TIMEOUT,-80,100,1/8,3932,1202,0.421
+large,3,adversarial (d=2),WIN,634,26,8/8,1290,444,0.497
+large,4,adversarial (d=2),WIN,634,26,8/8,3251,1227,1.312
